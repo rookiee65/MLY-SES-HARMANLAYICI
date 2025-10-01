@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ses Harmanlayıcı</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f4f4f4;
+    }
+    .box {
+      margin: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎵 Ses Harmanlayıcı</h1>
+  <div class="box">
+    <p>İki ses dosyası yükleyin:</p>
+    <input type="file" id="audio1" accept="audio/*"><br>
+    <input type="file" id="audio2" accept="audio/*"><br>
+    <button onclick="playMix()">Sesleri Harmanla</button>
+    <button onclick="stopMix()">Durdur</button>
+  </div>
+
+  <script>
+    let audioA = null;
+    let audioB = null;
+
+    function playMix() {
+      const file1 = document.getElementById("audio1").files[0];
+      const file2 = document.getElementById("audio2").files[0];
+
+      if (!file1 || !file2) {
+        alert("Lütfen iki ses dosyası seçin!");
+        return;
+      }
+
+      if (audioA) audioA.pause();
+      if (audioB) audioB.pause();
+
+      audioA = new Audio(URL.createObjectURL(file1));
+      audioB = new Audio(URL.createObjectURL(file2));
+
+      audioA.volume = 0.5; // ses seviyelerini ayarlayabilirsin
+      audioB.volume = 0.5;
+
+      audioA.play();
+      audioB.play();
+    }
+
+    function stopMix() {
+      if (audioA) audioA.pause();
+      if (audioB) audioB.pause();
+    }
+  </script>
+</body>
+</html>
